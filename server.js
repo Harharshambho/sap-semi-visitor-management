@@ -271,6 +271,37 @@ app.post("/api/admin/login", async (req, res) => {
    LOGOUT
 ========================= */
 
+app.delete("/api/super-admin/visitors/:id", superAdminRequired, async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid visitor ID." });
+    }
+
+    const r = await pool.query(
+      `DELETE FROM visitors
+       WHERE id=$1
+       RETURNING id,name,created_by_username`,
+      [id]
+    );
+
+    if (!r.rows[0]) {
+      return res.status(404).json({ error: "Visitor record not found." });
+    }
+
+    res.json({
+      message: "Visitor entry deleted successfully.",
+      visitor: r.rows[0]
+    });
+
+  } catch (e) {
+    console.error("Visitor delete error:", e);
+    res.status(500).json({ error: "Could not delete visitor." });
+  }
+});
+/*--------------------------------------------*/
+
 app.post("/api/admin/logout", authRequired, (req, res) => {
 
   global.adminTokens.delete(
