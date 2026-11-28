@@ -1305,7 +1305,7 @@ document.addEventListener(
       loadHistory();
       updateUserDashboard();
 
-      if (role === "superadmin") {
+      if (role === "super_admin") {
         loadSystemUsers();
       }
     }
