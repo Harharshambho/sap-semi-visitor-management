@@ -1234,6 +1234,22 @@ app.get(
 
         ORDER BY in_time DESC
       `);
+      
+      // Fetch all additional visitor photos
+      const photoResult = await pool.query(`
+        SELECT
+          vp.visitor_id,
+          v.name AS visitor_name,
+          vp.photo,
+          vp.photo_type,
+          vp.photo_label,
+          vp.created_at
+        FROM visitor_photos vp
+        INNER JOIN visitors v
+          ON v.id = vp.visitor_id
+        ORDER BY vp.visitor_id, vp.created_at
+      `);
+
 
       const workbook =
         new ExcelJS.Workbook();
