@@ -1147,7 +1147,51 @@ app.get(
     }
   }
 );
+/* =========================
+   new add 28-11-26
+========================= */
 
+/* =========================
+   SUPER ADMIN DELETE VISITOR
+========================= */
+
+app.delete(
+  "/api/super-admin/visitors/:id",
+  superAdminRequired,
+  async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+
+      if (!Number.isSafeInteger(id) || id <= 0) {
+        return res.status(400).json({
+          error: "Invalid visitor ID."
+        });
+      }
+
+      const result = await pool.query(
+        `DELETE FROM visitors WHERE id=$1 RETURNING id`,
+        [id]
+      );
+
+      if (!result.rows.length) {
+        return res.status(404).json({
+          error: "Visitor entry not found."
+        });
+      }
+
+      res.json({
+        message: "Visitor entry deleted successfully."
+      });
+
+    } catch (error) {
+      console.error("Delete visitor error:", error);
+
+      res.status(500).json({
+        error: "Could not delete visitor entry."
+      });
+    }
+  }
+);
 
 /* =========================
    EXCEL EXPORT
