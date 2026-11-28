@@ -1490,6 +1490,101 @@ app.get(
 
         rowNumber++;
       }
+      
+      /* =========================
+         ADDITIONAL PHOTOS SHEET
+      ========================= */
+
+      const photoSheet = workbook.addWorksheet(
+        "Additional Photos"
+      );
+
+      photoSheet.columns = [
+        {
+          header: "Visitor ID",
+          key: "visitor_id",
+          width: 14
+        },
+        {
+          header: "Visitor Name",
+          key: "visitor_name",
+          width: 25
+        },
+        {
+          header: "Photo Label",
+          key: "photo_label",
+          width: 25
+        },
+        {
+          header: "Photo",
+          key: "photo",
+          width: 20
+        }
+      ];
+
+      photoSheet.getRow(1).font = {
+        bold: true
+      };
+
+      photoSheet.freezePanes = {
+        ySplit: 1
+      };
+
+      let photoRowNumber = 2;
+
+      for (const p of photoResult.rows) {
+
+        const photoRow = photoSheet.getRow(
+          photoRowNumber
+        );
+
+        photoRow.getCell(1).value =
+          p.visitor_id;
+
+        photoRow.getCell(2).value =
+          p.visitor_name;
+
+        photoRow.getCell(3).value =
+          p.photo_label || "Additional Photo";
+
+        if (
+          p.photo &&
+          (
+            p.photo_type === "image/jpeg" ||
+            p.photo_type === "image/png"
+          )
+        ) {
+
+          const extension =
+            p.photo_type === "image/png"
+              ? "png"
+              : "jpeg";
+
+          const imageId = workbook.addImage({
+            buffer: p.photo,
+            extension
+          });
+
+          photoSheet.addImage(
+            imageId,
+            {
+              tl: {
+                col: 3,
+                row: photoRowNumber - 1
+              },
+              ext: {
+                width: 100,
+                height: 100
+              }
+            }
+          );
+
+          photoRow.height = 80;
+        }
+
+        photoRowNumber++;
+      }
+
 
       res.setHeader(
         "Content-Type",
