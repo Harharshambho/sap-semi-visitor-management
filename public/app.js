@@ -548,6 +548,8 @@ async function loadHistory() {
                   : ""
               }
             </td>
+/* =========================
+   
 
             <td>
               <b>
@@ -561,6 +563,36 @@ async function loadHistory() {
                 ${esc(v.created_by_role || "-")}
               </small>
             </td>
+========================= */
+            
+            <td>
+              <b>
+                ${esc(v.created_by_username || "-")}
+              </b>
+
+              <br>
+
+              <small>
+                Role:
+                ${esc(v.created_by_role || "-")}
+              </small>
+
+              ${
+                localStorage.getItem("sapAdminRole") === "super_admin"
+                  ? `
+                    <br><br>
+                    <button
+                      type="button"
+                      onclick="deleteVisitorEntry(${v.id})"
+                      style="background:#dc2626;color:white;padding:7px 12px;border:0;border-radius:5px;cursor:pointer;"
+                    >
+                      DELETE ENTRY
+                    </button>
+                  `
+                  : ""
+              }
+            </td>
+
           </tr>
         `).join("")
         : `
