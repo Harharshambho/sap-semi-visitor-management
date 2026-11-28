@@ -593,6 +593,46 @@ async function loadHistory() {
     console.error("History error:", e);
   }
 }
+
+async function deleteVisitorEntry(id) {
+
+  if (
+    localStorage.getItem("sapAdminRole") !== "super_admin"
+  ) {
+    alert("Only Super Admin can delete entries.");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to permanently delete this visitor entry?")) {
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `/api/super-admin/visitors/${id}`,
+      {
+        method: "DELETE",
+        headers: authHeaders()
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Delete failed.");
+    }
+
+    alert("Visitor entry deleted successfully.");
+
+    loadHistory();
+    loadDashboard();
+    updateUserDashboard();
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 /* =========================
    CHECKOUT
 ========================= */
