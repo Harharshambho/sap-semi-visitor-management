@@ -548,22 +548,6 @@ async function loadHistory() {
                   : ""
               }
             </td>
-/* =========================
-   
-
-            <td>
-              <b>
-                ${esc(v.created_by_username || "-")}
-              </b>
-
-              <br>
-
-              <small>
-                Role:
-                ${esc(v.created_by_role || "-")}
-              </small>
-            </td>
-========================= */
             
             <td>
               <b>
